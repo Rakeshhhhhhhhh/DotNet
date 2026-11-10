@@ -66,7 +66,7 @@ namespace Equinox.Application.Services
 
         public void Dispose()
         {
-            GC.SuppressFinalize(this);
+            GC.SuppressFinalize(this)
         }
     }
 }
