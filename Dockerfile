@@ -32,7 +32,7 @@ RUN dotnet publish "Equinox.sln" --configuration Release --output /app/publish
 # Stage 4: Final
 FROM base AS final
 
-WORKDIR /app
+WORKDIR /appp
 
 COPY --from=publish /app/publish .
 
