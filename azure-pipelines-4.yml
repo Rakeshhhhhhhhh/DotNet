@@ -2,6 +2,8 @@
 variables:
 - name: BuildParameters.RestoreBuildProjects
   value: '**/*.sln'
+- name: BuildConfiguration
+  value: release
 trigger:
   branches:
     include:
