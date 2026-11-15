@@ -27,7 +27,7 @@ steps:
     inputs:
       command: publish
       publishWebProjects: false
-      projects: '**/*.csproj'
+      projects: '**/*.sln'
       arguments: '--configuration $(buildConfiguration) --no-build --output $(Build.ArtifactStagingDirectory)/publish'
       zipAfterPublish: true
       modifyOutputPath: true
