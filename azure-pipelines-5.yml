@@ -1,0 +1,47 @@
+trigger:
+  - master
+  
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+  dotnetVersion: 10.x
+  artifactName: drop
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install .NET SDK
+    inputs:
+      packageType: sdk
+      version: $(dotnetVersion)
+
+  - task: DotNetCoreCLI@2
+    displayName: Restore solution
+    inputs:
+      command: restore
+      projects: '**/*.sln'
+
+  - task: DotNetCoreCLI@2
+    displayName: Build solution
+    inputs:
+      command: build
+      projects: '**/*.sln'
+      arguments: '--configuration $(buildConfiguration) --no-restore'
+
+  - task: DotNetCoreCLI@2
+    displayName: Publish projects
+    inputs:
+      command: publish
+      publishWebProjects: false
+      projects: '**/*.csproj'
+      arguments: '--configuration $(buildConfiguration) --no-build --output $(Build.ArtifactStagingDirectory)/publish'
+      zipAfterPublish: true
+      modifyOutputPath: true
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish build artifact
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/publish
+      artifact: $(artifactName)
+      publishLocation: pipeline
